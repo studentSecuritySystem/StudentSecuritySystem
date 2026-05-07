@@ -22,6 +22,36 @@
 .\gradlew.bat clean build -x test
 ```
 
+## Maven 和 Gradle 命令对照
+
+下面是从 Maven 迁移到 Gradle 时最常用的命令映射。
+
+| Maven 命令 | Gradle 命令 | 作用 |
+| --- | --- | --- |
+| `mvn clean` | `gradlew.bat clean` | 清理上一次构建产物，删除 `build/` 或 `target/` 目录。 |
+| `mvn test` | `gradlew.bat test` | 只执行测试，不打包。 |
+| `mvn package` | `gradlew.bat build` | 编译、测试并生成可分发产物。 |
+| `mvn install` | `gradlew.bat publishToMavenLocal` | 将产物安装到本机 Maven 仓库，供其他项目引用。 |
+| `mvn -DskipTests package` | `gradlew.bat build -x test` | 构建项目但跳过测试，适合快速检查。 |
+| `mvn spring-boot:run` | `gradlew.bat bootRun` | 直接启动 Spring Boot 应用。 |
+| `mvn dependency:tree` | `gradlew.bat dependencies` | 查看依赖树，排查冲突和版本传递关系。 |
+
+说明：
+
+- Gradle 通常通过 Wrapper 执行，推荐始终使用 `gradlew.bat`，而不是系统里单独安装的 Gradle。
+- Maven 的 `install` 更像是把当前项目“装到本地仓库”；Gradle 场景下通常用 `publishToMavenLocal`，前提是项目已经配置了 `maven-publish` 插件。
+- Gradle 的 `build` 已经包含编译、测试、检查等标准生命周期，和 Maven 的 `package` 更接近，但习惯上团队常把它当作“完整构建”来用。
+
+### 常见迁移建议
+
+- Maven 侧重“生命周期阶段”，例如 `clean`、`test`、`package`、`install`。
+- Gradle 侧重“任务”，例如 `clean`、`test`、`build`、`bootRun`。
+- 迁移时不用强行一一对应，只要记住：
+	- 想清理就用 `clean`
+	- 想验证就用 `test`
+	- 想打包就用 `build`
+	- 想本地安装就用 `publishToMavenLocal`
+
 ## 3. 产物位置
 
 构建成功后，Jar 包默认在：

@@ -1,3 +1,5 @@
 spring:
   application:
     name: StudentSecuritySystem
+  profiles:
+    active: dev

@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/std_security
+    username: postgres
+    password: "123456"
+    driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: "123456"
+      database: 0
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
