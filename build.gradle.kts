@@ -3,6 +3,7 @@ plugins {
     kotlin("plugin.spring") version "2.1.0"
     kotlin("kapt") version "2.1.0"
     id("org.springframework.boot") version "3.2.5"
+    id("io.spring.dependency-management") version "1.1.7"
 }
 
 group = "org.werun"
@@ -20,18 +21,21 @@ repositories {
 }
 
 // Third-party library versions (tweakable)
-val kotlinVersion = "2.1.0"
+val springBootBomVersion = "3.2.5"
 val mapstructVersion = "1.5.5.Final"
 val mybatisPlusVersion = "3.5.4"
 val postgresqlVersion = "42.6.0"
-val saTokenVersion = "1.35.0"
+val saTokenVersion = "1.44.0"
 val easyExcelVersion = "3.3.2"
 val springdocVersion = "2.2.0"
 
-dependencies {
-    implementation(platform("org.springframework.boot:spring-boot-dependencies:3.2.5"))
-    implementation(platform("org.springdoc:springdoc-openapi-bom:${springdocVersion}"))
+dependencyManagement {
+    imports {
+        mavenBom("org.springframework.boot:spring-boot-dependencies:${springBootBomVersion}")
+    }
+}
 
+dependencies {
     // Spring / Kotlin
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
@@ -58,7 +62,7 @@ dependencies {
     kapt("org.mapstruct:mapstruct-processor:${mapstructVersion}")
 
     // SpringDoc OpenAPI (API docs)
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}")
 
     // Logging (SLF4J + Logback is provided by Spring Boot starter)
 
@@ -75,6 +79,7 @@ dependencies {
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_1_9)
         freeCompilerArgs.addAll("-Xjsr305=strict")
     }
 }
